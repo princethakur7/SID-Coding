@@ -1,0 +1,47 @@
+#simple To-DO-List
+
+# list ot store all tasks
+tasks = []
+
+# Function to show menu
+def show_menu():
+    print("\n========= TO-DO LIST MENU ================")
+    print("1. Add Task")
+    print("2. View Task")
+    print("3, Edit Task")
+    print("4. Remove Task")
+    print("5, Mark Task as Done")
+    print("6. Exit")
+    print("==========================")
+    # as your homework - add priority to the task - high/medium/low
+
+#Function to add task
+def add_task():
+    task = input("Enter task name : ")
+
+    #Each task will be stores as a dictionary
+    task_data = {
+        "task": task,
+        "Done":False
+    }
+
+    tasks.append(task_data)
+    print("✅ Task added successfully!")
+
+
+#Function to view task
+def view_task():
+
+    #check if list is empty
+    if len(tasks) == 0:
+        print("No task available.")
+        return
+
+    print("\n====== YOUR TASKS========")
+    # Loop through tasks
+    for index, task in enumerate(tasks):
+        status = "✅ Done" if task["done"] else "❌ Pending"
+
+        print(f"{index + 1}. {task['task']} --> {status}")
+
+
