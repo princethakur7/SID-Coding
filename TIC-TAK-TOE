@@ -1,0 +1,42 @@
+# TIC TAC TOE GAME
+
+# game board
+# print board
+# player moves
+# check winner
+# the tie condition
+# main function to run all the game
+
+# Game board
+board = [" ", " ", " ",
+         " ", " ", " ",
+         " ", " ", " "
+]
+
+#Print Board
+def print_board():
+    print()
+    print(board[0] + " | " + board[1] + " | " + board[2])
+    print("--+---+--")
+    print(board[3] + " | " + board[4] + " | " + board[5])
+    print("--+---+--")
+    print(board[6] + " | " + board[7] + " | " + board[8])
+    print()
+
+
+# Player Move
+def player_move(player):
+    while True:
+        try:
+            position = int(
+                input(f"Player {player}, enter position (1-9): ")
+            )
+            if position < 1 or position > 9:
+                print("Please enter a number between 1 and 9.")
+            elif board[position - 1] != " ":
+                print("That position is already taken.")
+            else:
+                board[position - 1] = player
+                break
+        except:
+            print("Invalid Input! Enter a number.")
