@@ -205,3 +205,24 @@ def play_game():
 
 # Start Game
 play_game()
+
+
+'''
+Homework 
+
+1. 🏆 Best-of-5 / Early Winner
+
+Instead of always playing all 5 rounds, the game can end early if a player reaches 3 wins.
+
+For example:
+
+Round 1 → X wins
+Round 2 → X wins
+Round 3 → O wins
+Round 4 → X wins
+
+X has 3 wins → X is the final winner!
+
+This makes it a proper Best of 5 system.
+
+'''
