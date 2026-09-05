@@ -1,19 +1,14 @@
-# TIC TAC TOE GAME
-
-# game board
-# print board
-# player moves
-# check winner
-# the tie condition
-# main function to run all the game
+# ==========================================
+# TIC TAC TOE GAME - 5 ROUNDS
+# ==========================================
 
 # Game board
 board = [" ", " ", " ",
          " ", " ", " ",
-         " ", " ", " "
-]
+         " ", " ", " "]
 
-#Print Board
+
+# Print Board
 def print_board():
     print()
     print(board[0] + " | " + board[1] + " | " + board[2])
@@ -31,12 +26,182 @@ def player_move(player):
             position = int(
                 input(f"Player {player}, enter position (1-9): ")
             )
+
             if position < 1 or position > 9:
                 print("Please enter a number between 1 and 9.")
+
             elif board[position - 1] != " ":
                 print("That position is already taken.")
+
             else:
                 board[position - 1] = player
                 break
+
         except:
             print("Invalid Input! Enter a number.")
+
+
+# Check Winner
+def check_winner(player):
+
+    winning_combinations = [
+
+        # Rows
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+
+        # Columns
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+
+        # Diagonals
+        [0, 4, 8],
+        [2, 4, 6]
+    ]
+
+    for combo in winning_combinations:
+
+        if (
+            board[combo[0]] == player and
+            board[combo[1]] == player and
+            board[combo[2]] == player
+        ):
+            return True
+
+    return False
+
+
+# Check if board is full
+def is_board_full():
+    return " " not in board
+
+
+# Reset Board
+def reset_board():
+    global board
+
+    board = [" ", " ", " ",
+             " ", " ", " ",
+             " ", " ", " "]
+
+
+# Play One Round
+def play_round(round_number):
+
+    current_player = "X"
+
+    print()
+    print("================================")
+    print(f"          ROUND {round_number}")
+    print("================================")
+
+    print()
+    print("Board Position")
+    print()
+
+    print("1 | 2 | 3")
+    print("--+---+--")
+    print("4 | 5 | 6")
+    print("--+---+--")
+    print("7 | 8 | 9")
+
+    while True:
+
+        print_board()
+
+        player_move(current_player)
+
+        # Check Winner
+        if check_winner(current_player):
+            print_board()
+            print(f"🎉 Player {current_player} wins Round {round_number}!")
+            return current_player
+
+        # Check Draw
+        if is_board_full():
+            print_board()
+            print(f"🤝 Round {round_number} is a Draw!")
+            return "Draw"
+
+        # Change Player
+        if current_player == "X":
+            current_player = "O"
+        else:
+            current_player = "X"
+
+
+# ==========================================
+# MAIN GAME
+# ==========================================
+
+def play_game():
+
+    x_wins = 0
+    o_wins = 0
+    draws = 0
+
+    total_rounds = 5
+
+    print("================================")
+    print("        TIC TAC TOE")
+    print("        5 ROUND GAME")
+    print("================================")
+
+    for round_number in range(1, total_rounds + 1):
+
+        # Reset board before every round
+        reset_board()
+
+        winner = play_round(round_number)
+
+        # Update scores
+        if winner == "X":
+            x_wins += 1
+
+        elif winner == "O":
+            o_wins += 1
+
+        else:
+            draws += 1
+
+        # Show current score
+        print()
+        print("--------------------------------")
+        print("           SCORE")
+        print("--------------------------------")
+        print(f"Player X Wins : {x_wins}")
+        print(f"Player O Wins : {o_wins}")
+        print(f"Draws         : {draws}")
+        print("--------------------------------")
+
+
+    # ==========================================
+    # FINAL RESULT
+    # ==========================================
+
+    print()
+    print("================================")
+    print("       FINAL RESULT")
+    print("================================")
+
+    print(f"Player X Wins : {x_wins}")
+    print(f"Player O Wins : {o_wins}")
+    print(f"Draws         : {draws}")
+    print()
+
+    if x_wins > o_wins:
+        print("🏆 PLAYER X IS THE FINAL WINNER!")
+
+    elif o_wins > x_wins:
+        print("🏆 PLAYER O IS THE FINAL WINNER!")
+
+    else:
+        print("🤝 THE 5-ROUND GAME IS A DRAW!")
+
+    print("================================")
+
+
+# Start Game
+play_game()
