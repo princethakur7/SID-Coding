@@ -1,0 +1,28 @@
+# Rock Paper Scissor Game
+
+import random
+
+choices = ["rock", "paper", "scissor"]
+
+computer = random.choice(choices)
+
+player = input("Choose rock, paper, or scissor: ")
+
+print("Computer chose : ", computer)
+
+if player == computer:
+    print("t's a draw!")
+
+elif player == "rock" and "computer" == "scissors":
+    print("You win!")
+
+elif player == "paper" and "computer" =="rock":
+    print("You win!")
+
+elif player == "scissors" and computer =="paper":
+    print("you win!")
+
+else:
+    print("Computer wins!")
+    
+# update this code, take 5 rounds and choose the final winner
