@@ -4,25 +4,72 @@ import random
 
 choices = ["rock", "paper", "scissor"]
 
-computer = random.choice(choices)
 
-player = input("Choose rock, paper, or scissor: ")
+def get_computer_choice():
+    return random.choice(choices)
 
-print("Computer chose : ", computer)
 
-if player == computer:
-    print("t's a draw!")
+def check_winner(player, computer):
+    if player == computer:
+        return "draw"
 
-elif player == "rock" and "computer" == "scissors":
-    print("You win!")
+    elif player == "rock" and computer == "scissor":
+        return "player"
 
-elif player == "paper" and "computer" =="rock":
-    print("You win!")
+    elif player == "paper" and computer == "rock":
+        return "player"
 
-elif player == "scissors" and computer =="paper":
-    print("you win!")
+    elif player == "scissor" and computer == "paper":
+        return "player"
 
-else:
-    print("Computer wins!")
-    
-# update this code, take 5 rounds and choose the final winner
+    else:
+        return "computer"
+
+
+def play_game():
+
+    player_score = 0
+    computer_score = 0
+    round_number = 1
+
+    while player_score < 3 and computer_score < 3:
+
+        print("\nRound", round_number)
+
+        player = input("Choose rock, paper, or scissor: ").lower()
+        computer = get_computer_choice()
+
+        print("Computer chose:", computer)
+
+        winner = check_winner(player, computer)
+
+        if winner == "draw":
+            print("It's a draw!")
+
+        elif winner == "player":
+            print("You win this round!")
+            player_score += 1
+
+        else:
+            print("Computer wins this round!")
+            computer_score += 1
+
+        print("Current Score:")
+        print("You:", player_score)
+        print("Computer:", computer_score)
+
+        round_number += 1
+
+
+    print("\n====================")
+    print("FINAL RESULT")
+    print("====================")
+
+    if player_score == 3:
+        print("🏆 You are the final winner!")
+
+    else:
+        print("🏆 Computer is the final winner!")
+
+
+play_game()
